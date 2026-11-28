@@ -38,7 +38,6 @@ services:
       - DATABASE_URL=postgresql+psycopg://mersal:mersal_dev_password@db:5432/mersal
       - MEDIA_DIR=/data/media
       - BASE44_PREVIEW_MODE
-      - BASE44_SANDBOX_HOST_DOMAIN
     volumes:
       - ./backend:/srv
       - media-data:/data/media
@@ -75,7 +74,6 @@ services:
     environment:
       - BASE44_PREVIEW_MODE
       - BASE44_SANDBOX_HOST_DOMAIN
-      - BASE44_PUBLIC_HOST_SUFFIX
       - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS
     volumes:
       - ./frontend:/app
