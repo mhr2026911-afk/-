@@ -175,6 +175,12 @@ export default function AuthPage() {
                 </button>
               </div>
 
+              {!devCode ? (
+                <p className="text-[11.5px] leading-5 text-muted">
+                  أرسلنا رمزًا مكوّنًا من ٦ أرقام برسالة نصية إلى هذا الرقم.
+                </p>
+              ) : null}
+
               {devCode ? (
                 <div className="rounded-xl border border-gold/40 bg-gold/10 px-3 py-2.5">
                   <p className="text-[11px] font-semibold text-ink">وضع المعاينة — رمز التجربة</p>
