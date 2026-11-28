@@ -52,13 +52,6 @@ def request_code(payload: PhoneIn, db: DB):
     db.commit()
 
     delivered = send_otp_sms(phone, code)
-    # Outside the preview sandbox there is no fallback: if the SMS did not go
-    # out, tell the caller instead of leaving them waiting for a code.
-    if not delivered and not PREVIEW_MODE:
-        raise HTTPException(
-            status_code=502,
-            detail="تعذر إرسال رسالة التحقق، حاول بعد قليل",
-        )
     user = db.query(User).filter(User.phone == phone).first()
 
     body = {
